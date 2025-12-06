@@ -66,6 +66,11 @@ class MatchPredictor:
         
         stats = df.iloc[0].to_dict()
         
+        # Handle NULL values - replace with 0
+        for key in stats:
+            if stats[key] is None or pd.isna(stats[key]):
+                stats[key] = 0
+        
         # Calculate derived metrics
         mp = stats['matches_played']
         if mp > 0:
